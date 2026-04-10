@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PetVida — Petshop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --cream: #FDF8F2; --warm: #F5ECD7; --brown: #6B4226; --brown-light: #9C6A45;
+      --accent: #E8734A; --accent2: #5B9E6F; --text: #2C1A0E; --muted: #8A7060;
+      --white: #FFFFFF; --card-shadow: 0 2px 16px rgba(107,66,38,0.08);
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--text); overflow-x: hidden; }
+    h1, h2, h3, h4 { font-family: 'Playfair Display', serif; }
+
+    /* ─── NAVBAR ─── */
+    nav {
+      background: var(--white); padding: 0 2rem; display: flex; align-items: center;
+      justify-content: space-between; height: 64px; border-bottom: 1px solid var(--warm);
+      position: sticky; top: 0; z-index: 100;
+    }
+    .logo {
+      display: flex; align-items: center; gap: 10px; font-family: 'Playfair Display', serif;
+      font-size: 1.3rem; color: var(--brown); font-weight: 700; cursor: pointer; text-decoration: none;
+    }
+    .logo-icon {
+      width: 36px; height: 36px; background: var(--accent); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center; color: white; font-size: 18px;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      text-decoration: none; color: var(--muted); font-size: 0.9rem;
+      font-weight: 400; transition: color 0.2s; cursor: pointer;
+    }
+    .nav-links a:hover { color: var(--brown); }
+    .nav-links a.active { color: var(--accent); font-weight: 500; }
+    .nav-cta {
+      background: var(--accent); color: white; border: none; padding: 8px 20px;
+      border-radius: 20px; font-size: 0.875rem; cursor: pointer;
+      font-family: 'DM Sans', sans-serif; transition: opacity 0.2s;
+    }
+    .nav-cta:hover { opacity: 0.85; }
+
+    /* ─── HERO ─── */
+    .hero { display: grid; grid-template-columns: 1fr 1fr; min-height: 520px; overflow: hidden; }
+    .hero-left {
+      background: linear-gradient(135deg, var(--warm) 0%, #EDD8B8 100%);
+      padding: 4rem 3rem; display: flex; flex-direction: column; justify-content: center;
+    }
+    .hero-tag {
+      background: var(--accent); color: white; display: inline-block; padding: 4px 14px;
+      border-radius: 20px; font-size: 0.75rem; font-weight: 500;
+      letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 1.2rem;
+    }
+    .hero-title { font-size: 3rem; line-height: 1.15; color: var(--brown); margin-bottom: 1rem; }
+    .hero-title span { color: var(--accent); }
+    .hero-sub { color: var(--muted); font-size: 1rem; line-height: 1.6; max-width: 380px; margin-bottom: 2rem; }
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--brown); color: white; border: none; padding: 12px 28px;
+      border-radius: 30px; font-size: 0.95rem; cursor: pointer;
+      font-family: 'DM Sans', sans-serif; font-weight: 500; transition: background 0.2s;
+    }
+    .btn-primary:hover { background: var(--brown-light); }
+    .btn-outline {
+      background: transparent; color: var(--brown); border: 1.5px solid var(--brown);
+      padding: 12px 28px; border-radius: 30px; font-size: 0.95rem; cursor: pointer;
+      font-family: 'DM Sans', sans-serif; font-weight: 500; transition: all 0.2s;
+    }
+    .btn-outline:hover { background: var(--brown); color: white; }
+    .hero-right {
+      background: var(--accent2); position: relative; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .hero-img-area {
+      width: 100%; height: 100%; display: flex; align-items: center;
+      justify-content: center; flex-direction: column; gap: 1.5rem; padding: 2rem;
+    }
+    .pet-circle {
+      width: 200px; height: 200px; background: rgba(255,255,255,0.2); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center; font-size: 90px;
+    }
+    .hero-stats { display: flex; gap: 2rem; }
+    .stat { text-align: center; color: white; }
+    .stat-num { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 700; }
+    .stat-lbl { font-size: 0.75rem; opacity: 0.85; letter-spacing: 0.05em; }
+
+    /* ─── SECTION BASE ─── */
+    .section { padding: 3.5rem 2rem; }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+    .section-header { text-align: center; margin-bottom: 2.5rem; }
+    .section-header h2 { font-size: 2rem; color: var(--brown); margin-bottom: .5rem; }
+    .section-header p { color: var(--muted); font-size: 0.95rem; }
+
+    /* ─── SERVIÇOS ─── */
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.25rem; }
+    .service-card {
+      background: var(--white); border-radius: 16px; padding: 1.5rem;
+      box-shadow: var(--card-shadow); text-align: center;
+      transition: transform 0.2s, box-shadow 0.2s; cursor: pointer;
+    }
+    .service-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(107,66,38,0.14); }
+    .service-icon {
+      width: 56px; height: 56px; border-radius: 50%; margin: 0 auto 1rem;
+      display: flex; align-items: center; justify-content: center; font-size: 24px;
+    }
+    .ic-orange { background: #FEF0E7; } .ic-green { background: #EAF5EE; }
+    .ic-blue { background: #E7F0FE; } .ic-pink { background: #FEE7F0; }
+    .service-card h3 { font-family: 'Playfair Display', serif; font-size: 1.05rem; color: var(--brown); margin-bottom: .4rem; }
+    .service-card p { font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
+    .service-price { margin-top: .75rem; font-weight: 500; color: var(--accent); font-size: 0.85rem; }
+    .badge-new {
+      background: var(--accent); color: white; font-size: 0.65rem; padding: 2px 7px;
+      border-radius: 10px; font-weight: 600; text-transform: uppercase;
+      vertical-align: middle; margin-left: 6px;
+    }
+
+    /* ─── PRODUTOS ─── */
+    .products-section { background: var(--warm); }
+    .products-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.25rem; }
+    .product-card {
+      background: var(--white); border-radius: 16px; overflow: hidden;
+      box-shadow: var(--card-shadow); transition: transform 0.2s;
+    }
+    .product-card:hover { transform: translateY(-3px); }
+    .product-img { height: 150px; display: flex; align-items: center; justify-content: center; font-size: 56px; }
+    .bg-p1 { background: #FEF3E7; } .bg-p2 { background: #E7F5EF; }
+    .bg-p3 { background: #E7EFF5; } .bg-p4 { background: #F5E7F0; }
+    .product-info { padding: 1rem 1.1rem 1.2rem; }
+    .product-tag { font-size: 0.7rem; color: var(--accent2); font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: .3rem; }
+    .product-name { font-family: 'Playfair Display', serif; font-size: 1rem; color: var(--brown); margin-bottom: .25rem; }
+    .product-desc { font-size: 0.78rem; color: var(--muted); line-height: 1.4; margin-bottom: .75rem; }
+    .product-footer { display: flex; align-items: center; justify-content: space-between; }
+    .product-price { font-size: 1.1rem; font-weight: 500; color: var(--brown); }
+    .add-btn {
+      background: var(--accent); color: white; border: none; width: 32px; height: 32px;
+      border-radius: 50%; font-size: 18px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; transition: opacity 0.2s;
+    }
+    .add-btn:hover { opacity: 0.8; }
+
+    /* ─── AGENDAMENTO ─── */
+    .appointments-section { background: var(--white); }
+    .appt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: start; }
+    .appt-form {
+      background: var(--cream); border-radius: 16px; padding: 2rem; border: 1px solid var(--warm);
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+    .form-group { display: flex; flex-direction: column; gap: .3rem; margin-bottom: 1rem; }
+    .form-group label {
+      font-size: 0.8rem; color: var(--muted); font-weight: 500;
+      text-transform: uppercase; letter-spacing: 0.04em;
+    }
+    .form-group input, .form-group select {
+      border: 1px solid #E0D4C4; border-radius: 8px; padding: 9px 12px; font-size: 0.9rem;
+      font-family: 'DM Sans', sans-serif; background: white; color: var(--text);
+      outline: none; transition: border-color 0.2s;
+    }
+    .form-group input:focus, .form-group select:focus { border-color: var(--accent); }
+    .submit-btn {
+      width: 100%; background: var(--accent); color: white; border: none; padding: 13px;
+      border-radius: 10px; font-size: 1rem; cursor: pointer;
+      font-family: 'Playfair Display', serif; font-weight: 700; transition: background 0.2s;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .submit-btn:hover { background: #d4633a; }
+    .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .features-list { list-style: none; display: flex; flex-direction: column; gap: .75rem; margin-bottom: 2rem; margin-top: 1.5rem; }
+    .features-list li { display: flex; align-items: center; gap: .75rem; font-size: 0.9rem; color: var(--text); }
+    .feat-dot {
+      width: 24px; height: 24px; background: var(--accent2); border-radius: 50%;
+      flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+      color: white; font-size: 12px;
+    }
+
+    /* ─── AGENDA PANEL ─── */
+    .agenda-panel { background: var(--white); border-radius: 16px; border: 1px solid var(--warm); overflow: hidden; }
+    .agenda-header {
+      background: var(--brown); padding: 1rem 1.25rem;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .agenda-header h3 { font-family: 'Playfair Display', serif; color: white; font-size: 1.1rem; }
+    .agenda-count { background: var(--accent); color: white; font-size: 0.75rem; padding: 2px 10px; border-radius: 12px; font-weight: 500; }
+    .agenda-list { max-height: 400px; overflow-y: auto; }
+    .agenda-empty { padding: 2rem; text-align: center; color: var(--muted); font-size: 0.875rem; }
+    .agenda-empty span { display: block; font-size: 32px; margin-bottom: .5rem; }
+    .agenda-item {
+      padding: 1rem 1.25rem; border-bottom: 1px solid var(--warm);
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem;
+      animation: fadeIn 0.3s ease;
+    }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+    .agenda-item:last-child { border-bottom: none; }
+    .agenda-item-name { font-weight: 500; font-size: 0.9rem; color: var(--brown); }
+    .agenda-item-pet { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+    .agenda-item-service { font-size: 0.78rem; color: var(--accent2); font-weight: 500; margin-top: 3px; }
+    .agenda-item-right { text-align: right; flex-shrink: 0; }
+    .agenda-item-datetime { font-size: 0.78rem; color: var(--muted); }
+    .agenda-item-tel { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
+    .del-btn {
+      background: none; border: none; color: #E0C4B4; cursor: pointer;
+      font-size: 14px; padding: 2px 4px; margin-top: 4px;
+      transition: color 0.15s; display: block; margin-left: auto;
+    }
+    .del-btn:hover { color: var(--accent); }
+
+    /* ─── TOAST ─── */
+    .toast {
+      position: fixed; bottom: 24px; right: 24px; background: var(--accent2); color: white;
+      padding: 12px 20px; border-radius: 12px; font-size: 0.875rem; font-weight: 500;
+      z-index: 999; opacity: 0; transform: translateY(10px); transition: all 0.3s; pointer-events: none;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* ─── SOBRE ─── */
+    .sobre-section { background: var(--warm); }
+    .sobre-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+    .sobre-visual {
+      background: var(--accent2); border-radius: 24px; height: 340px;
+      display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 1rem;
+    }
+    .sobre-emoji-row { display: flex; gap: 1rem; font-size: 48px; }
+    .sobre-visual p { color: white; font-size: 0.9rem; opacity: 0.85; text-align: center; padding: 0 1.5rem; }
+    .sobre-text h2 { font-size: 2rem; color: var(--brown); margin-bottom: 1rem; }
+    .sobre-text p { color: var(--muted); line-height: 1.75; font-size: 0.95rem; margin-bottom: 1rem; }
+    .sobre-badges { display: flex; gap: .75rem; flex-wrap: wrap; margin-top: 1.5rem; }
+    .badge-pill {
+      background: var(--white); border: 1px solid var(--warm);
+      border-radius: 20px; padding: 6px 16px; font-size: 0.8rem; color: var(--brown); font-weight: 500;
+    }
+
+    /* ─── DEPOIMENTOS ─── */
+    .testimonials { background: var(--brown); }
+    .testimonials .section-header h2 { color: white; }
+    .testimonials .section-header p { color: rgba(255,255,255,0.6); }
+    .test-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; }
+    .test-card {
+      background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 14px; padding: 1.5rem;
+    }
+    .test-stars { color: #F5C840; font-size: 13px; margin-bottom: .75rem; letter-spacing: 2px; }
+    .test-text { color: rgba(255,255,255,0.9); font-size: 0.875rem; line-height: 1.65; font-style: italic; margin-bottom: 1rem; }
+    .test-author { display: flex; align-items: center; gap: .75rem; }
+    .test-avatar {
+      width: 40px; height: 40px; border-radius: 50%; display: flex;
+      align-items: center; justify-content: center; font-size: 18px; background: rgba(255,255,255,0.15);
+    }
+    .test-name { color: white; font-weight: 500; font-size: 0.875rem; }
+    .test-pet { color: rgba(255,255,255,0.55); font-size: 0.75rem; }
+
+    /* ─── CONTATO ─── */
+    .contato-section { background: var(--white); }
+    .contato-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+    .contato-card {
+      background: var(--cream); border-radius: 16px; padding: 1.5rem;
+      border: 1px solid var(--warm); display: flex; gap: 1rem; align-items: flex-start;
+    }
+    .contato-icon {
+      width: 48px; height: 48px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0;
+    }
+    .ci-green { background: #EAF5EE; } .ci-orange { background: #FEF0E7; }
+    .ci-blue { background: #E7F0FE; } .ci-pink { background: #FEE7F0; }
+    .contato-card h4 { font-family: 'Playfair Display', serif; color: var(--brown); font-size: 1rem; margin-bottom: .3rem; }
+    .contato-card p { color: var(--muted); font-size: 0.85rem; line-height: 1.6; }
+    .mapa-placeholder {
+      background: var(--warm); border-radius: 16px; height: 200px;
+      display: flex; align-items: center; justify-content: center; flex-direction: column;
+      gap: .5rem; border: 1px solid #E0D4C4; grid-column: 1 / -1; margin-top: .5rem;
+    }
+    .mapa-placeholder span { font-size: 32px; }
+    .mapa-placeholder p { color: var(--muted); font-size: 0.85rem; }
+
+    /* ─── FOOTER ─── */
+    footer { background: var(--text); padding: 2.5rem 2rem 1.5rem; color: rgba(255,255,255,0.7); }
+    .footer-inner { max-width: 1100px; margin: 0 auto; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 2rem; margin-bottom: 2rem; }
+    .footer-brand h3 { font-family: 'Playfair Display', serif; color: white; font-size: 1.2rem; margin-bottom: .6rem; }
+    .footer-brand p { font-size: 0.82rem; line-height: 1.6; max-width: 220px; }
+    .footer-col h4 { color: white; font-size: 0.82rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: .9rem; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: .5rem; }
+    .footer-col li { font-size: 0.82rem; cursor: pointer; transition: color 0.15s; }
+    .footer-col li:hover { color: white; }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1.2rem; text-align: center; font-size: 0.78rem; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 700px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-right { height: 200px; }
+      .appt-grid, .sobre-grid, .contato-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="toast" id="toast"></div>
+
+<!-- NAVBAR -->
+<nav>
+  <a class="logo" onclick="goTo('hero')">
+    <div class="logo-icon">🐾</div>
+    PetVida
+  </a>
+  <ul class="nav-links">
+    <li><a id="nav-servicos" onclick="goTo('servicos')">Serviços</a></li>
+    <li><a id="nav-produtos" onclick="goTo('produtos')">Produtos</a></li>
+    <li><a id="nav-sobre" onclick="goTo('sobre')">Sobre nós</a></li>
+    <li><a id="nav-contato" onclick="goTo('contato')">Contato</a></li>
+  </ul>
+  <button class="nav-cta" onclick="goTo('agendamento')">Agendar</button>
+</nav>
+
+<!-- HERO -->
+<section id="hero" class="hero">
+  <div class="hero-left">
+    <span class="hero-tag">🌿 Cuidado com amor</span>
+    <h1 class="hero-title">Seu pet merece o <span>melhor</span></h1>
+    <p class="hero-sub">Banho, tosa, consultas veterinárias e muito mais. Tudo em um só lugar, com carinho e profissionalismo.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="goTo('agendamento')">Agendar agora</button>
+      <button class="btn-outline" onclick="goTo('servicos')">Ver serviços</button>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-img-area">
+      <div class="pet-circle">🐕</div>
+      <div class="hero-stats">
+        <div class="stat"><div class="stat-num">2k+</div><div class="stat-lbl">Clientes felizes</div></div>
+        <div class="stat"><div class="stat-num">8+</div><div class="stat-lbl">Anos de experiência</div></div>
+        <div class="stat"><div class="stat-num">4.9★</div><div class="stat-lbl">Avaliação</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVIÇOS -->
+<section id="servicos" class="section">
+  <div class="section-inner">
+    <div class="section-header">
+      <h2>Nossos Serviços</h2>
+      <p>Tudo que seu pet precisa com profissionalismo e carinho</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon ic-orange">🛁</div>
+        <h3>Banho &amp; Tosa</h3>
+        <p>Banho relaxante, tosa completa e hidratação para o pelo do seu pet.</p>
+        <div class="service-price">A partir de R$ 60</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon ic-green">🩺</div>
+        <h3>Veterinário <span class="badge-new">Novo</span></h3>
+        <p>Consultas, vacinas e exames com nossos veterinários especializados.</p>
+        <div class="service-price">A partir de R$ 120</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon ic-blue">🏨</div>
+        <h3>Hotel Pet</h3>
+        <p>Hospedagem segura e confortável enquanto você viaja.</p>
+        <div class="service-price">A partir de R$ 80/dia</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon ic-pink">✂️</div>
+        <h3>Estética</h3>
+        <p>Corte criativo, nail art pet e perfumaria importada.</p>
+        <div class="service-price">A partir de R$ 45</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon ic-green">🚗</div>
+        <h3>Busca &amp; Leva</h3>
+        <p>Transporte seguro e climatizado até nossa unidade.</p>
+        <div class="service-price">A partir de R$ 30</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUTOS -->
+<section id="produtos" class="section products-section">
+  <div class="section-inner">
+    <div class="section-header">
+      <h2>Loja Pet</h2>
+      <p>Produtos selecionados para saúde e bem-estar do seu companheiro</p>
+    </div>
+    <div class="products-grid">
+      <div class="product-card">
+        <div class="product-img bg-p1">🦴</div>
+        <div class="product-info">
+          <div class="product-tag">Alimentação</div>
+          <div class="product-name">Ração Premium Gold</div>
+          <div class="product-desc">Fórmula balanceada para cães adultos de porte médio.</div>
+          <div class="product-footer"><div class="product-price">R$ 89,90</div><button class="add-btn">+</button></div>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img bg-p2">🛏️</div>
+        <div class="product-info">
+          <div class="product-tag">Conforto</div>
+          <div class="product-name">Cama Ortopédica</div>
+          <div class="product-desc">Espuma viscoelástica com capa removível e lavável.</div>
+          <div class="product-footer"><div class="product-price">R$ 149,90</div><button class="add-btn">+</button></div>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img bg-p3">🪮</div>
+        <div class="product-info">
+          <div class="product-tag">Higiene</div>
+          <div class="product-name">Shampoo Hidratante</div>
+          <div class="product-desc">Com aloe vera e proteínas da seda. pH neutro.</div>
+          <div class="product-footer"><div class="product-price">R$ 34,90</div><button class="add-btn">+</button></div>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img bg-p4">🐱</div>
+        <div class="product-info">
+          <div class="product-tag">Acessórios</div>
+          <div class="product-name">Arranhador Deluxe</div>
+          <div class="product-desc">Torre interativa com 5 andares e catnip incluso.</div>
+          <div class="product-footer"><div class="product-price">R$ 199,90</div><button class="add-btn">+</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AGENDAMENTO -->
+<section id="agendamento" class="section appointments-section">
+  <div class="section-inner">
+    <div class="section-header">
+      <h2>Agendamento</h2>
+      <p>Preencha o formulário e salvaremos na agenda do petshop</p>
+    </div>
+    <div class="appt-grid">
+      <div>
+        <div class="appt-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Seu nome</label>
+              <input id="f-nome" type="text" placeholder="Maria Silva" />
+            </div>
+            <div class="form-group">
+              <label>Telefone</label>
+              <input id="f-tel" type="text" placeholder="(11) 9 9999-9999" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Nome do pet</label>
+              <input id="f-pet" type="text" placeholder="Rex" />
+            </div>
+            <div class="form-group">
+              <label>Tipo de pet</label>
+              <select id="f-tipo">
+                <option>Cachorro</option>
+                <option>Gato</option>
+                <option>Pássaro</option>
+                <option>Outro</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Serviço desejado</label>
+            <select id="f-servico">
+              <option>Banho &amp; Tosa</option>
+              <option>Consulta Veterinária</option>
+              <option>Hotel Pet</option>
+              <option>Estética</option>
+              <option>Busca &amp; Leva</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Data</label>
+              <input id="f-data" type="date" />
+            </div>
+            <div class="form-group">
+              <label>Horário</label>
+              <select id="f-hora">
+                <option>08:00</option><option>09:00</option><option>10:00</option>
+                <option>11:00</option><option>14:00</option><option>15:00</option>
+                <option>16:00</option><option>17:00</option>
+              </select>
+            </div>
+          </div>
+          <button class="submit-btn" id="submit-btn" onclick="salvarAgendamento()">
+            <span id="btn-text">Confirmar &amp; Salvar na Agenda</span>
+          </button>
+        </div>
+        <ul class="features-list">
+          <li><div class="feat-dot">✓</div> Horários flexíveis de seg a sáb</li>
+          <li><div class="feat-dot">✓</div> Confirmação por WhatsApp</li>
+          <li><div class="feat-dot">✓</div> Profissionais certificados</li>
+          <li><div class="feat-dot">✓</div> Ambiente climatizado e seguro</li>
+        </ul>
+      </div>
+
+      <!-- PAINEL DE AGENDA -->
+      <div>
+        <div class="agenda-panel">
+          <div class="agenda-header">
+            <h3>📅 Agenda de Agendamentos</h3>
+            <span class="agenda-count" id="agenda-count">0</span>
+          </div>
+          <div class="agenda-list" id="agenda-list">
+            <div class="agenda-empty" id="agenda-empty">
+              <span>📋</span>
+              Nenhum agendamento ainda.<br>Preencha o formulário ao lado!
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE NÓS -->
+<section id="sobre" class="section sobre-section">
+  <div class="section-inner">
+    <div class="section-header">
+      <h2>Sobre nós</h2>
+      <p>Conheça a história por trás da PetVida</p>
+    </div>
+    <div class="sobre-grid">
+      <div class="sobre-visual">
+        <div class="sobre-emoji-row">🐶🐱🐰</div>
+        <p>Uma equipe apaixonada por animais, dedicada ao cuidado e bem-estar de cada pet.</p>
+      </div>
+      <div class="sobre-text">
+        <h2>8 anos cuidando com amor</h2>
+        <p>A PetVida nasceu em 2016 com um sonho simples: oferecer o melhor cuidado para os animais de estimação de São Paulo. Começamos como um pequeno salão de beleza pet e crescemos para uma clínica completa.</p>
+        <p>Hoje contamos com uma equipe de 12 profissionais especializados, entre veterinários, tosadores e cuidadores — todos unidos pela paixão pelos animais.</p>
+        <p>Nosso compromisso é tratar cada pet como se fosse o nosso próprio, com carinho, segurança e técnica.</p>
+        <div class="sobre-badges">
+          <span class="badge-pill">🏆 Premio Pet 2023</span>
+          <span class="badge-pill">✅ CRMV Certificado</span>
+          <span class="badge-pill">💚 Eco Friendly</span>
+          <span class="badge-pill">⭐ 4.9 no Google</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section class="section testimonials">
+  <div class="section-inner">
+    <div class="section-header">
+      <h2>O que nossos clientes dizem</h2>
+      <p>Mais de 2.000 famílias já confiam na PetVida</p>
+    </div>
+    <div class="test-grid">
+      <div class="test-card">
+        <div class="test-stars">★★★★★</div>
+        <p class="test-text">"Minha Golden sempre sai feliz e cheirosa! O atendimento é excepcional e a equipe trata a Mel como se fosse deles."</p>
+        <div class="test-author"><div class="test-avatar">👩</div><div><div class="test-name">Ana Beatriz</div><div class="test-pet">Tutora da Mel 🐾</div></div></div>
+      </div>
+      <div class="test-card">
+        <div class="test-stars">★★★★★</div>
+        <p class="test-text">"Hotel top! Deixei meu Bichon por 10 dias e voltou ainda mais animado. Fotos diárias me deixaram tranquilo durante a viagem."</p>
+        <div class="test-author"><div class="test-avatar">👨</div><div><div class="test-name">Carlos Eduardo</div><div class="test-pet">Tutor do Toby 🐶</div></div></div>
+      </div>
+      <div class="test-card">
+        <div class="test-stars">★★★★★</div>
+        <p class="test-text">"A veterinária é incrível! Diagnosticou o probleminha do meu gato rapidinho e ele já está muito melhor. Super recomendo!"</p>
+        <div class="test-author"><div class="test-avatar">👩</div><div><div class="test-name">Fernanda Lima</div><div class="test-pet">Tutora do Mingau 🐱</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section id="contato" class="section contato-section">
+  <div class="section-inner">
+    <div class="section-header">
+      <h2>Entre em contato</h2>
+      <p>Estamos aqui para ajudar você e seu pet</p>
+    </div>
+    <div class="contato-grid">
+      <div class="contato-card">
+        <div class="contato-icon ci-green">📍</div>
+        <div><h4>Endereço</h4><p>Rua dos Pets, 123 — Vila Mariana<br>São Paulo, SP — CEP 04101-000</p></div>
+      </div>
+      <div class="contato-card">
+        <div class="contato-icon ci-orange">📞</div>
+        <div><h4>Telefone &amp; WhatsApp</h4><p>(11) 9 9999-9999<br>Atendemos de seg a sáb, 8h às 19h</p></div>
+      </div>
+      <div class="contato-card">
+        <div class="contato-icon ci-blue">📧</div>
+        <div><h4>E-mail</h4><p>oi@petvida.com.br<br>Respondemos em até 24 horas</p></div>
+      </div>
+      <div class="contato-card">
+        <div class="contato-icon ci-pink">⏰</div>
+        <div><h4>Horário de funcionamento</h4><p>Segunda a Sexta: 8h às 19h<br>Sábado: 8h às 17h</p></div>
+      </div>
+      <div class="mapa-placeholder">
+        <span>🗺️</span>
+        <p>Rua dos Pets, 123 — Vila Mariana, São Paulo</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>🐾 PetVida</h3>
+        <p>Cuidando do seu pet com amor e profissionalismo há mais de 8 anos.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Serviços</h4>
+        <ul>
+          <li onclick="goTo('servicos')">Banho &amp; Tosa</li>
+          <li onclick="goTo('servicos')">Veterinário</li>
+          <li onclick="goTo('servicos')">Hotel Pet</li>
+          <li onclick="goTo('servicos')">Estética</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Empresa</h4>
+        <ul>
+          <li onclick="goTo('sobre')">Sobre nós</li>
+          <li onclick="goTo('sobre')">Nossa equipe</li>
+          <li>Blog</li>
+          <li>Carreiras</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contato</h4>
+        <ul>
+          <li onclick="goTo('contato')">📍 São Paulo, SP</li>
+          <li onclick="goTo('contato')">📞 (11) 9 9999-9999</li>
+          <li onclick="goTo('contato')">📧 oi@petvida.com.br</li>
+          <li onclick="goTo('contato')">⏰ Seg–Sáb 8h–19h</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 PetVida · Todos os direitos reservados</div>
+  </div>
+</footer>
+
+<script>
+  /* ─── NAVEGAÇÃO ─── */
+  function goTo(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const navH = document.querySelector('nav').offsetHeight;
+    const top = el.getBoundingClientRect().top + window.pageYOffset - navH - 8;
+    window.scrollTo({ top, behavior: 'smooth' });
+    document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+    const map = { servicos: 'nav-servicos', produtos: 'nav-produtos', sobre: 'nav-sobre', contato: 'nav-contato' };
+    if (map[id]) document.getElementById(map[id])?.classList.add('active');
+  }
+
+  /* Destaca link ativo ao rolar */
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+        const map = { servicos: 'nav-servicos', produtos: 'nav-produtos', sobre: 'nav-sobre', contato: 'nav-contato' };
+        if (map[e.target.id]) document.getElementById(map[e.target.id])?.classList.add('active');
+      }
+    });
+  }, { threshold: 0.3 });
+  ['servicos', 'produtos', 'sobre', 'contato'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) observer.observe(el);
+  });
+
+  /* ─── TOAST ─── */
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 3000);
+  }
+
+  /* ─── AGENDA (armazenada em memória / localStorage) ─── */
+  let agenda = [];
+
+  /* Tenta carregar do localStorage ao abrir a página */
+  try {
+    const saved = localStorage.getItem('petvida-agenda');
+    if (saved) agenda = JSON.parse(saved);
+  } catch (e) {}
+
+  function persistAgenda() {
+    try { localStorage.setItem('petvida-agenda', JSON.stringify(agenda)); } catch (e) {}
+  }
+
+  function renderAgenda() {
+    const list = document.getElementById('agenda-list');
+    const empty = document.getElementById('agenda-empty');
+    const count = document.getElementById('agenda-count');
+    count.textContent = agenda.length;
+
+    list.querySelectorAll('.agenda-item').forEach(el => el.remove());
+
+    if (agenda.length === 0) {
+      empty.style.display = '';
+      return;
+    }
+    empty.style.display = 'none';
+
+    agenda.slice().reverse().forEach((item, idx) => {
+      const realIdx = agenda.length - 1 - idx;
+      const div = document.createElement('div');
+      div.className = 'agenda-item';
+      const dataFmt = item.data ? item.data.split('-').reverse().join('/') : '—';
+      div.innerHTML = `
+        <div class="agenda-item-info">
+          <div class="agenda-item-name">${item.nome}</div>
+          <div class="agenda-item-pet">🐾 ${item.pet} (${item.tipo})</div>
+          <div class="agenda-item-service">✂️ ${item.servico}</div>
+        </div>
+        <div class="agenda-item-right">
+          <div class="agenda-item-datetime">📅 ${dataFmt} às ${item.hora}</div>
+          <div class="agenda-item-tel">📞 ${item.tel}</div>
+          <button class="del-btn" onclick="deletar(${realIdx})" title="Remover">✕</button>
+        </div>`;
+      list.appendChild(div);
+    });
+  }
+
+  function deletar(idx) {
+    agenda.splice(idx, 1);
+    persistAgenda();
+    renderAgenda();
+    showToast('Agendamento removido da agenda.');
+  }
+
+  async function salvarAgendamento() {
+    const nome    = document.getElementById('f-nome').value.trim();
+    const tel     = document.getElementById('f-tel').value.trim();
+    const pet     = document.getElementById('f-pet').value.trim();
+    const tipo    = document.getElementById('f-tipo').value;
+    const servico = document.getElementById('f-servico').value;
+    const data    = document.getElementById('f-data').value;
+    const hora    = document.getElementById('f-hora').value;
+
+    if (!nome || !tel || !pet || !data) {
+      showToast('⚠️ Preencha nome, telefone, pet e data!');
+      return;
+    }
+
+    const btn = document.getElementById('submit-btn');
+    const txt = document.getElementById('btn-text');
+    btn.disabled = true;
+    txt.textContent = 'Salvando...';
+
+    await new Promise(r => setTimeout(r, 600));
+
+    agenda.push({ id: Date.now(), nome, tel, pet, tipo, servico, data, hora });
+    persistAgenda();
+    renderAgenda();
+
+    document.getElementById('f-nome').value = '';
+    document.getElementById('f-tel').value  = '';
+    document.getElementById('f-pet').value  = '';
+    document.getElementById('f-data').value = '';
+
+    btn.disabled = false;
+    txt.textContent = 'Confirmar & Salvar na Agenda';
+    showToast('✅ Agendamento salvo na agenda!');
+  }
+
+  /* Renderiza ao carregar */
+  renderAgenda();
+</script>
+</body>
+</html>
